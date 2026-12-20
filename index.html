@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="BUSINESS 360 - Manufacturing business performance dashboard demo" />
+<title>BUSINESS 360 | Manufacturing Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--navy:#14243b;--blue:#2878d0;--bg:#f4f7fb;--card:#fff;--text:#1e293b;--muted:#64748b;--line:#e6ebf2;--green:#15966a;--red:#d94b54;--amber:#d58b19}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;background:var(--bg);color:var(--text)}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:#fff;padding:24px 16px;flex-shrink:0}.brand{font-size:21px;font-weight:800;letter-spacing:.4px;margin:0 10px 5px}.tagline{font-size:11px;color:#a9bad0;margin:0 10px 28px}.nav-label{font-size:10px;color:#8295ad;text-transform:uppercase;letter-spacing:1.3px;margin:18px 10px 9px}.nav button{width:100%;border:0;background:transparent;color:#cbd5e1;text-align:left;padding:11px 12px;border-radius:9px;margin:2px 0;cursor:pointer;font-size:13px}.nav button:hover,.nav button.active{background:#263b58;color:#fff}.main{flex:1;min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:15px}.topbar h2{font-size:17px;margin:0}.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}select,button,input{font:inherit}select,.control{border:1px solid var(--line);background:#fff;padding:8px 11px;border-radius:8px;color:var(--text);font-size:12px}.content{padding:26px 30px;max-width:1600px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:20px}.heading h1{font-size:24px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted)}.demo{font-size:10px;font-weight:800;letter-spacing:.7px;color:#9a5a00;background:#fff2d9;padding:7px 10px;border-radius:20px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 2px 7px #172b4508;min-width:0}.kpi-label{font-size:11px;color:var(--muted);margin-bottom:10px}.kpi-value{font-size:23px;font-weight:750;letter-spacing:-.5px}.kpi-foot{font-size:11px;color:var(--green);margin-top:7px}.kpi-foot.down{color:var(--red)}.section-title{font-size:14px;font-weight:700;margin:0 0 15px}.charts{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:14px}.chartbox{height:260px;position:relative}.lower{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:11px;white-space:nowrap}th{text-align:left;color:var(--muted);font-weight:600;background:#f8fafc;padding:10px}td{padding:11px 10px;border-top:1px solid var(--line)}.pill{padding:4px 7px;border-radius:20px;font-size:10px;background:#e8f7f0;color:#08784e}.pill.warn{background:#fff4df;color:#9a5a00}.pill.bad{background:#fdebed;color:#b4232d}.insight{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:11px;line-height:1.5}.dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0;background:var(--amber)}.dot.green{background:var(--green)}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.primary{background:var(--blue);color:white;border:0;border-radius:8px;padding:9px 12px;font-size:11px;cursor:pointer}.ghost{background:white;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:11px;cursor:pointer}.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.module-card h3{font-size:13px;margin:0 0 12px}.metric{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:11px}.metric b{font-size:12px}.hidden{display:none!important}.dark{--bg:#0d1726;--card:#162438;--text:#e5edf7;--muted:#9aabc0;--line:#2a3a50}.dark .topbar,.dark select,.dark .control,.dark .ghost{background:#162438;color:var(--text);border-color:var(--line)}.dark th{background:#1b2c43}.dark td{border-color:var(--line)}.dark .sidebar{background:#091321}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.app{display:block}.sidebar{width:100%;padding:13px}.brand{display:inline-block;margin:0 8px}.tagline{display:none}.nav{display:flex;overflow:auto;gap:4px;margin-top:12px}.nav-label{display:none}.nav button{white-space:nowrap;width:auto;padding:9px}.topbar{padding:0 15px;height:auto;min-height:62px}.content{padding:18px 14px}.heading{align-items:flex-start;flex-direction:column}.charts,.lower{grid-template-columns:1fr}.grid{gap:9px}.card{padding:13px}.kpi-value{font-size:19px}.module-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">◈ BUSINESS 360</div><div class="tagline">MANUFACTURING INTELLIGENCE</div>
+  <div class="nav-label">Workspace</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="overview">▦ Overview</button>
+    <button data-page="sales">↗ Sales</button>
+    <button data-page="production">⚙ Production</button>
+    <button data-page="operations">◉ Operations</button>
+    <button data-page="marketing">◎ Marketing</button>
+    <button data-page="finance">₹ Finance</button>
+    <button data-page="people">♙ HR & Manpower</button>
+    <button data-page="efficiency">⌁ Efficiency & ROI</button>
+    <button data-page="reports">▤ Reports</button>
+  </nav>
+</aside>
+<main class="main">
+<header class="topbar">
+  <h2 id="topTitle">Executive Overview</h2>
+  <div class="top-actions">
+    <select id="period"><option value="month">This Month</option><option value="quarter">This Quarter</option><option value="year">This Year</option></select>
+    <select id="location"><option value="all">All Locations</option><option>Hyderabad</option><option>Pune</option><option>Bengaluru</option></select>
+    <button class="ghost" id="theme">☾ Theme</button>
+  </div>
+</header>
+<div class="content">
+  <div class="heading"><div><h1 id="pageTitle">Business at a glance</h1><div class="sub">ABC Manufacturing Pvt. Ltd. · Updated with illustrative demo figures</div></div><span class="demo">● DEMO DATA</span></div>
+  <section id="overview">
+    <div class="grid" id="kpis"></div>
+    <div class="charts">
+      <div class="card"><h3 class="section-title">Revenue, expenses & profit</h3><div class="chartbox"><canvas id="trendChart"></canvas></div></div>
+      <div class="card"><h3 class="section-title">Revenue by business area</h3><div class="chartbox"><canvas id="mixChart"></canvas></div></div>
+    </div>
+    <div class="lower">
+      <div class="card"><h3 class="section-title">Recent sales orders</h3><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Value</th><th>Location</th><th>Status</th></tr></thead><tbody id="orders"></tbody></table></div></div>
+      <div class="card"><h3 class="section-title">Management attention</h3>
+        <div class="insight"><span class="dot"></span><div><b>Production efficiency needs attention</b><br>Current performance is below the 90% target. Review line-level downtime.</div></div>
+        <div class="insight"><span class="dot green"></span><div><b>Sales momentum is positive</b><br>Revenue is trending above the previous reporting period.</div></div>
+        <div class="insight"><span class="dot"></span><div><b>Review receivables</b><br>Follow up on overdue customer invoices to protect cash flow.</div></div>
+        <div class="insight"><span class="dot green"></span><div><b>Marketing opportunities</b><br>Compare campaign conversion before reallocating spend.</div></div>
+      </div>
+    </div>
+  </section>
+  <section id="module" class="hidden"></section>
+</div>
+</main>
+</div>
+<script>
+const data={
+ sales:{title:"Sales Management",desc:"Revenue, customer and order performance",metrics:[["Total sales","₹42.5L"],["Sales target","₹50L"],["Achievement","85%"],["Active customers","250"],["Orders this month","186"],["New customers","18"],["Pending orders","24"],["Outstanding","₹8.2L"]]},
+ production:{title:"Production Management",desc:"Output, capacity and manufacturing quality",metrics:[["Production target","12,000 units"],["Actual production","10,440 units"],["Achievement","87%"],["Machine utilization","82%"],["Rejection rate","1.8%"],["Downtime","46 hours"],["Pending work orders","17"],["Material wastage","2.6%"]]},
+ operations:{title:"Operations Management",desc:"Delivery, resources and operational controls",metrics:[["Operational efficiency","87%"],["On-time delivery","91%"],["Delayed orders","12"],["Resource utilization","84%"],["Operational cost","₹18.4L"],["Open issues","9"]]},
+ marketing:{title:"Marketing Analytics",desc:"Campaign spend, leads and acquisition performance",metrics:[["Marketing spend","₹2.4L"],["Leads generated","640"],["Cost per lead","₹375"],["Conversion rate","8.4%"],["Attributed revenue","₹6.8L"],["Marketing ROI","183%"]]},
+ finance:{title:"Financial Management",desc:"Profitability, expenses and working capital",metrics:[["Revenue","₹42.5L"],["Gross profit","₹14.0L"],["Net profit","₹6.5L"],["Profit margin","15.3%"],["Cash balance","₹12.8L"],["Receivables","₹8.2L"],["Payables","₹5.6L"],["Expenses","₹36.0L"]]},
+ people:{title:"HR & Manpower",desc:"Workforce, attendance and productivity",metrics:[["Total employees","150"],["Present today","142"],["Attendance","94.7%"],["Open positions","6"],["Payroll cost","₹12.5L"],["Productivity","88%"]]},
+ efficiency:{title:"Efficiency & ROI",desc:"Business productivity and return metrics",metrics:[["Revenue / employee","₹28,333"],["Profit / employee","₹4,333"],["Machine utilization","82%"],["Production efficiency","87%"],["Marketing ROI","183%"],["Business health","82 / 100"]]},
+ reports:{title:"Reports & Analytics",desc:"Export a sample report or review key business measures",metrics:[["Revenue report","Available"],["Sales report","Available"],["Production report","Available"],["Finance report","Available"]]}
+};
+const kpiData=[["Total Revenue","₹42.5L","+12.5% vs previous month"],["Gross Profit","₹14.0L","+8.2% vs previous month"],["Net Profit","₹6.5L","+6.4% vs previous month"],["Total Expenses","₹36.0L","+3.1% vs previous month"],["Sales Growth","12.5%","↑ Positive trend"],["Production Efficiency","87%","3% below target"],["Machine Utilization","82%","3% below target"],["Marketing ROI","183%","↑ Positive return"],["Employee Productivity","88%","2% below target"],["On-Time Delivery","91%","4% below target"],["Inventory Value","₹28.0L","Across 3 locations"],["Business Health","82/100","Good · Improvement possible"]];
+const orders=[["SO-1048","Apex Industries","₹4,80,000","Hyderabad","In production"],["SO-1047","Nova Engineering","₹3,25,000","Pune","Delivered"],["SO-1046","Prime Auto Parts","₹2,10,000","Bengaluru","Pending"],["SO-1045","Vertex Systems","₹5,40,000","Hyderabad","Delayed"],["SO-1044","Metro Components","₹1,85,000","Pune","Delivered"]];
+let trendChart,mixChart;
+function renderOverview(){
+document.getElementById('kpis').innerHTML=kpiData.map((k,i)=>`<div class="card"><div class="kpi-label">${k[0]}</div><div class="kpi-value">${k[1]}</div><div class="kpi-foot ${i===5||i===6||i===9?'down':''}">${k[2]}</div></div>`).join('');
+document.getElementById('orders').innerHTML=orders.map(o=>`<tr><td>${o[0]}</td><td>${o[1]}</td><td>${o[2]}</td><td>${o[3]}</td><td><span class="pill ${o[4]==='Delayed'?'bad':o[4]==='Pending'?'warn':''}">${o[4]}</span></td></tr>`).join('');
+if(trendChart)trendChart.destroy();if(mixChart)mixChart.destroy();
+trendChart=new Chart(document.getElementById('trendChart'),{type:'bar',data:{labels:['Jul','Aug','Sep','Oct','Nov','Dec'],datasets:[{label:'Revenue (₹ lakh)',data:[28,32,30,35,38,42.5],backgroundColor:'#2878d0',borderRadius:5},{label:'Expenses (₹ lakh)',data:[24,27,25,29,32,36],backgroundColor:'#9aa9ba',borderRadius:5},{label:'Profit (₹ lakh)',data:[4,5,5,6,6,6.5],backgroundColor:'#15966a',borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:9,font:{size:10}}}}}});
+mixChart=new Chart(document.getElementById('mixChart'),{type:'doughnut',data:{labels:['Industrial components','Machine parts','Assemblies'],datasets:[{data:[48,32,20],backgroundColor:['#2878d0','#15966a','#e4a23b'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{position:'bottom',labels:{boxWidth:9,font:{size:10}}}}}});
+}
+function showPage(page){
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+const overview=document.getElementById('overview'),module=document.getElementById('module');
+if(page==='overview'){overview.classList.remove('hidden');module.classList.add('hidden');document.getElementById('topTitle').textContent='Executive Overview';document.getElementById('pageTitle').textContent='Business at a glance';return;}
+overview.classList.add('hidden');module.classList.remove('hidden');
+const d=data[page];document.getElementById('topTitle').textContent=d.title;document.getElementById('pageTitle').textContent=d.title;
+module.innerHTML=`<div class="sub" style="margin:-12px 0 18px">${d.desc}</div><div class="module-grid">${d.metrics.map(m=>`<div class="card module-card"><h3>${m[0]}</h3><div class="kpi-value">${m[1]}</div><div class="kpi-foot">Illustrative demo metric</div></div>`).join('')}</div><div class="card" style="margin-top:14px"><h3 class="section-title">Management note</h3><div class="sub">These values are sample figures for demonstration. Replace them with your business records before using this dashboard for decisions.</div>${page==='reports'?'<div style="margin-top:15px"><button class="primary" onclick="downloadCSV()">Download KPI report (CSV)</button></div>':''}</div>`;
+}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+document.getElementById('theme').addEventListener('click',()=>document.body.classList.toggle('dark'));
+document.getElementById('location').addEventListener('change',e=>{document.querySelector('.sub').textContent=`ABC Manufacturing Pvt. Ltd. · ${e.target.value==='all'?'All Locations':e.target.value} · Illustrative demo figures`;});
+document.getElementById('period').addEventListener('change',e=>{document.querySelector('.sub').textContent=`ABC Manufacturing Pvt. Ltd. · ${e.target.options[e.target.selectedIndex].text} · Illustrative demo figures`;});
+function downloadCSV(){const rows=[['KPI','Sample Value'],...kpiData.map(x=>[x[0],x[1]])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='business-360-kpi-report.csv';a.click();URL.revokeObjectURL(a.href)}
+renderOverview();
+</script>
+</body>
+</html>
